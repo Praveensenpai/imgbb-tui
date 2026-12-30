@@ -1,127 +1,72 @@
-# imgbb-tui — Paste · Upload · Copy
+<div align="center">
 
-> **Paste an image from your clipboard, upload it to imgbb, and get a copied URL — all inside a beautiful terminal UI.**
+# imgbb-tui
 
-[![Rust Edition](https://img.shields.io/badge/Rust-2021%20Edition-DEA584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
-[![Platform](https://img.shields.io/badge/Platform-Linux%20Wayland-FCC624?style=flat-square&logo=linux&logoColor=black)](https://wayland.freedesktop.org/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
-[![imgbb](https://img.shields.io/badge/API-imgbb-cba6f7?style=flat-square)](https://api.imgbb.com/)
+**Paste an image from your clipboard, upload it to imgbb, and get the link copied back automatically.**
 
-`imgbb-tui` is a fast, keyboard-driven TUI built in Rust. Copy any image to your clipboard, hit **`Ctrl+V`**, watch it upload with a live spinner, and get the direct URL **auto-copied** back to your clipboard.
+[![Download Latest](https://img.shields.io/badge/Download-Latest_Release-89b4fa?style=for-the-badge&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/imgbb-tui/releases/latest)
+[![Quick Start](https://img.shields.io/badge/Quick_Start-Install-a6e3a1?style=for-the-badge&logo=linux&logoColor=1e1e2e)](#quick-start)
+[![Usage](https://img.shields.io/badge/Usage-Controls-cba6f7?style=for-the-badge&logo=gnubash&logoColor=1e1e2e)](#usage)
+[![Report Issue](https://img.shields.io/badge/Support-Issues-f38ba8?style=for-the-badge&logo=github&logoColor=1e1e2e)](https://github.com/Praveensenpai/imgbb-tui/issues)
 
----
+![Release](https://img.shields.io/github/v/release/Praveensenpai/imgbb-tui?style=flat-square&color=cba6f7)
+![Platform](https://img.shields.io/badge/Platform-Linux_Wayland-FCC624?style=flat-square&logo=linux&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-89b4fa?style=flat-square)
 
-## Key Features
-
-- **One-Key Clipboard Upload**— `Ctrl+V` reads `image/png` straight from the Wayland clipboard via `wl-paste` and uploads it instantly.
-- **Three Input Paths**— Clipboard image, typed/pasted file path, or drag-and-drop a path into the input box.
-- **Beautiful Ratatui UI**— Rounded borders, spinner animation, and a color-coded result card (accent / success / error states).
-- **Auto-Copy URL**— The direct image URL is copied to your clipboard with `wl-copy` the moment the upload succeeds.
-- **Upload History**— Keeps the last 50 uploads in `~/.local/share/imgbb-tui/history.json`.
-- **First-Run Setup**— Prompts for your imgbb API key once and saves it to `~/.config/imgbb-tui/config.toml`.
-- **Zero-Config Wayland Native**— Uses `wl-paste` / `wl-copy`, no X11 shims, no daemons, no dependencies beyond the binary.
+</div>
 
 ---
 
-## Quick Start
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23cba6f7" width="18" height="18" align="absmiddle" /> Features
 
-### One-Liner Magic (Recommended)
+| | Feature | What it does |
+| :---: | :--- | :--- |
+| <img src="https://api.iconify.design/lucide/clipboard-paste.svg?color=%2389b4fa" width="16" height="16" /> | **One-Key Upload** | Press `Ctrl+V` to upload straight from your Wayland clipboard. |
+| <img src="https://api.iconify.design/lucide/file-image.svg?color=%23a6e3a1" width="16" height="16" /> | **Path or Drag-and-Drop** | Also accepts typed or dropped local image paths. |
+| <img src="https://api.iconify.design/lucide/copy.svg?color=%23cba6f7" width="16" height="16" /> | **Auto-Copy Link** | Copies the finished image URL back to your clipboard immediately. |
+| <img src="https://api.iconify.design/lucide/history.svg?color=%23f9e2af" width="16" height="16" /> | **Recent History** | Keeps your last 50 uploaded links locally. |
+
+---
+
+## <img src="https://api.iconify.design/lucide/download.svg?color=%2389b4fa" width="18" height="18" align="absmiddle" /> Quick Start
+
+Requires `wl-clipboard` on Wayland (`sudo pacman -S wl-clipboard` or `sudo apt install wl-clipboard`).
 
 ```bash
-curl -sSL -H "Accept: application/vnd.github.v3.raw" https://api.github.com/repos/Praveensenpai/imgbb-tui/contents/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Praveensenpai/imgbb-tui/main/install.sh | bash
 ```
 
-### Building From Source
+Update anytime:
+
+```bash
+imgbb-tui update
+```
+
+<details>
+<summary>Build from source</summary>
 
 ```bash
 git clone https://github.com/Praveensenpai/imgbb-tui.git
-cd imgbb-tui
-chmod +x install.sh
-./install.sh
+cd imgbb-tui && cargo build --release
+install -Dm 755 target/release/imgbb-tui ~/.local/bin/imgbb-tui
 ```
 
-The installer downloads the prebuilt Linux x86_64 release, verifies its SHA256, and installs to `~/.local/bin`. If no compatible asset is available, it falls back to a local source build.
-
-> [!TIP]
-> **Requirements:** Linux with Wayland, plus `wl-clipboard` (`wl-paste` / `wl-copy`).
-> Install on Arch with `sudo pacman -S wl-clipboard`, on Debian/Ubuntu with `sudo apt install wl-clipboard`.
+</details>
 
 ---
 
-## Architecture & Workflow
+## <img src="https://api.iconify.design/lucide/terminal.svg?color=%23a6e3a1" width="18" height="18" align="absmiddle" /> Usage
 
-```text
-┌─────────────────────────┐
-│   ⌨️  Terminal (TUI)    │
-│   · Ctrl+V / path input │
-└────────────┬────────────┘
-             │  1. Read image bytes
-             ▼
-┌─────────────────────────┐
-│   📋 Wayland Clipboard  │
-│   · wl-paste image/png  │
-└────────────┬────────────┘
-             │  2. Base64 encode
-             ▼
-┌─────────────────────────┐
-│   ☁️  imgbb REST API    │
-│   · multipart upload    │
-└────────────┬────────────┘
-             │  3. Parse URL + viewer + thumb
-             ▼
-┌──────────────────────────────────────────┐
-│   ✅ Result Card                          │
-│   · URL auto-copied via wl-copy          │
-│   · Appended to history.json             │
-└──────────────────────────────────────────┘
-```
-
-### Layer Map
-
-| Layer | Responsibility |
-| :--- | :--- |
-| `src/domain/` | Pure models (`ImagePayload`, `UploadResult`) and typed `AppError` — zero I/O. |
-| `src/infra/` | Clipboard (`wl-paste`/`wl-copy`), TOML config, JSON history persistence. |
-| `src/api/` | `ImgbbClient` — multipart upload, response parsing, error decoding. |
-| `src/cli/` | `App` state machine + async event loop (crossterm event stream). |
-| `src/ui/` | Ratatui rendering: header, input, spinner, result card, footer. |
-
----
-
-## Usage
+Run `imgbb-tui`. On first launch, paste your free API key from [api.imgbb.com](https://api.imgbb.com/).
 
 | Key | Action |
-| :--- | :--- |
-| `Ctrl+V` | Read image from clipboard and upload |
-| `Enter` | Upload the image at the typed path |
-| `Backspace` | Delete last character of the path |
-| `Delete` | Clear the entire path input |
-| `Ctrl+C` / `Esc` | Quit |
-
-### First Run
-
-On first launch you'll be asked for an imgbb API key. Get a free one at [api.imgbb.com](https://api.imgbb.com/). It is stored at:
-
-```toml
-# ~/.config/imgbb-tui/config.toml
-api_key = "your_key_here"
-auto_copy = true
-keep_history = true
-```
-
----
-
-## Configuration
-
-| Key | Default | Description |
-| :--- | :--- | :--- |
-| `api_key` | `""` | Your imgbb API v1 key (prompted on first run). |
-| `auto_copy` | `true` | Copy the direct URL to the clipboard after upload. |
-| `keep_history` | `true` | Persist recent uploads to `~/.local/share/imgbb-tui/history.json`. |
+| :---: | :--- |
+| `Ctrl+V` | Upload image from clipboard |
+| `Enter` | Upload image from typed file path |
+| `Esc` / `Ctrl+C` | Quit |
 
 ---
 
 ## License
 
-Licensed under the [MIT License](LICENSE).
-© Praveen Senpai ([@Praveensenpai](https://github.com/Praveensenpai))
+MIT License · [Praveensenpai](https://github.com/Praveensenpai)
