@@ -1,6 +1,6 @@
 [package]
 name = "imgbb-tui"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 description = "A beautiful TUI to paste, upload and copy image URLs via imgbb"
 repository = "https://github.com/Praveensenpai/imgbb-tui"
@@ -11,6 +11,7 @@ name = "imgbb-tui"
 path = "src/main.rs"
 
 [dependencies]
+koushin = { git = "https://github.com/Praveensenpai/koushin.git", tag = "v0.1.0" }
 ratatui = "0.29"
 crossterm = { version = "0.28", features = ["event-stream"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }

@@ -605,13 +605,14 @@ dependencies = [
 
 [[package]]
 name = "imgbb-tui"
-version = "0.3.0"
+version = "0.3.1"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
  "crossterm",
  "directories",
  "futures",
+ "koushin",
  "ratatui",
  "reqwest",
  "serde",
@@ -684,6 +685,11 @@ dependencies = [
  "futures-util",
  "wasm-bindgen",
 ]
+
+[[package]]
+name = "koushin"
+version = "0.1.0"
+source = "git+https://github.com/Praveensenpai/koushin.git?tag=v0.1.0#8f876b74454933b670737cb2b41bd66ae239322e"
 
 [[package]]
 name = "libc"
