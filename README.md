@@ -1,4 +1,4 @@
-# 🖼️ imgbb-tui — Paste · Upload · Copy
+# imgbb-tui — Paste · Upload · Copy
 
 > **Paste an image from your clipboard, upload it to imgbb, and get a copied URL — all inside a beautiful terminal UI.**
 
@@ -11,27 +11,27 @@
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-- **📋 One-Key Clipboard Upload** — `Ctrl+V` reads `image/png` straight from the Wayland clipboard via `wl-paste` and uploads it instantly.
-- **🖼️ Three Input Paths** — Clipboard image, typed/pasted file path, or drag-and-drop a path into the input box.
-- **🎨 Beautiful Ratatui UI** — Rounded borders, spinner animation, and a color-coded result card (accent / success / error states).
-- **🔗 Auto-Copy URL** — The direct image URL is copied to your clipboard with `wl-copy` the moment the upload succeeds.
-- **📚 Upload History** — Keeps the last 50 uploads in `~/.local/share/imgbb-tui/history.json`.
-- **🔐 First-Run Setup** — Prompts for your imgbb API key once and saves it to `~/.config/imgbb-tui/config.toml`.
-- **🛡️ Zero-Config Wayland Native** — Uses `wl-paste` / `wl-copy`, no X11 shims, no daemons, no dependencies beyond the binary.
+- **One-Key Clipboard Upload**— `Ctrl+V` reads `image/png` straight from the Wayland clipboard via `wl-paste` and uploads it instantly.
+- **Three Input Paths**— Clipboard image, typed/pasted file path, or drag-and-drop a path into the input box.
+- **Beautiful Ratatui UI**— Rounded borders, spinner animation, and a color-coded result card (accent / success / error states).
+- **Auto-Copy URL**— The direct image URL is copied to your clipboard with `wl-copy` the moment the upload succeeds.
+- **Upload History**— Keeps the last 50 uploads in `~/.local/share/imgbb-tui/history.json`.
+- **First-Run Setup**— Prompts for your imgbb API key once and saves it to `~/.config/imgbb-tui/config.toml`.
+- **Zero-Config Wayland Native**— Uses `wl-paste` / `wl-copy`, no X11 shims, no daemons, no dependencies beyond the binary.
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
-### 🪄 One-Liner Magic (Recommended)
+### One-Liner Magic (Recommended)
 
 ```bash
 curl -sSL -H "Accept: application/vnd.github.v3.raw" https://api.github.com/repos/Praveensenpai/imgbb-tui/contents/install.sh | bash
 ```
 
-### 🛠️ Building From Source
+### Building From Source
 
 ```bash
 git clone https://github.com/Praveensenpai/imgbb-tui.git
@@ -48,7 +48,7 @@ The installer downloads the prebuilt Linux x86_64 release, verifies its SHA256, 
 
 ---
 
-## 🔄 Architecture & Workflow
+## Architecture & Workflow
 
 ```text
 ┌─────────────────────────┐
@@ -88,7 +88,7 @@ The installer downloads the prebuilt Linux x86_64 release, verifies its SHA256, 
 
 ---
 
-## 💻 Usage
+## Usage
 
 | Key | Action |
 | :--- | :--- |
@@ -111,7 +111,7 @@ keep_history = true
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 | Key | Default | Description |
 | :--- | :--- | :--- |
@@ -121,7 +121,7 @@ keep_history = true
 
 ---
 
-## 📜 License
+## License
 
 Licensed under the [MIT License](LICENSE).
 © Praveen Senpai ([@Praveensenpai](https://github.com/Praveensenpai))
